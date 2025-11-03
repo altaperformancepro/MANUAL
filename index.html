@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Vendas Mantecorp</title>
+    <style>
+        /* --- Configurações Gerais --- */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- Cabeçalho --- */
+        header {
+            background: linear-gradient(90deg, hsla(271, 57%, 51%, 1) 0%, hsla(20, 94%, 55%, 1) 100%);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            border-bottom: 5px solid #ff6a00;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2em;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        /* --- Navegação por Ícones --- */
+        #product-nav {
+            background-color: #ffffff;
+            padding: 15px 25px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        #product-nav a {
+            display: inline-flex; 
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            font-size: 1.05em;
+            font-weight: 500;
+            text-decoration: none;
+            color: #333;
+            background-color: #f4f7f6;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            text-align: center;
+            cursor: pointer;
+            line-height: 1.3;
+        }
+        
+        @keyframes subtleFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-3px);
+            }
+        }
+
+        #product-nav a span {
+            font-size: 1.5em;
+            line-height: 1;
+            animation: subtleFloat 3s ease-in-out infinite;
+        }
+
+        #product-nav a:hover, #product-nav a.active {
+            transform: translateY(-2px);
+            background-color: #e3f2fd;
+            color: #0d47a1;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        #product-nav a.all-link {
+            font-size: 1em;
+            font-weight: bold;
+            color: #00796b;
+            background-color: #e0f2f1;
+            border-color: #b2dfdb;
+        }
+        
+        #product-nav a.all-link:hover, #product-nav a.all-link.active {
+            background-color: #b2dfdb;
+            color: #004d40;
+            transform: translateY(-2px);
+        }
+
+        #product-nav a.price-link {
+            font-size: 1em;
+            font-weight: bold;
+            color: #1b5e20; /* Dark Green */
+            background-color: #e8f5e9; /* Light Green */
+            border-color: #c8e6c9;
+        }
+        
+        #product-nav a.price-link:hover, #product-nav a.price-link.active {
+            background-color: #c8e6c9;
+            color: #003300;
+            transform: translateY(-2px);
+        }
+
+
+        /* --- Layout Principal (Grid Responsivo) --- */
+        main {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 25px;
+            padding: 25px;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        @keyframes cardFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Card de Produto --- */
+        .product-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+            animation: cardFadeIn 0.5s ease-out forwards;
+        }
+        
+        /* Atrasos escalonados */
+        .product-card:nth-child(2) { animation-delay: 0.1s; }
+        .product-card:nth-child(3) { animation-delay: 0.2s; }
+        .product-card:nth-child(4) { animation-delay: 0.3s; }
+        .product-card:nth-child(5) { animation-delay: 0.4s; }
+        .product-card:nth-child(6) { animation-delay: 0.5s; }
+        .product-card:nth-child(7) { animation-delay: 0.6s; }
+        .product-card:nth-child(8) { animation-delay: 0.7s; }
+        .product-card:nth-child(9) { animation-delay: 0.8s; }
+        .product-card:nth-child(10) { animation-delay: 0.9s; }
+        .product-card:nth-child(11) { animation-delay: 1.0s; }
+        .product-card:nth-child(12) { animation-delay: 1.1s; }
+        .product-card:nth-child(13) { animation-delay: 1.2s; }
+        .product-card:nth-child(14) { animation-delay: 1.3s; }
+        .product-card:nth-child(15) { animation-delay: 1.4s; }
+        .product-card:nth-child(16) { animation-delay: 1.5s; }
+        .product-card:nth-child(17) { animation-delay: 1.6s; }
+        .product-card:nth-child(18) { animation-delay: 1.7s; }
+
+
+        .product-card.fading-out {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        
+        .product-card.fading-in {
+            opacity: 0;
+            animation: cardFadeIn 0.4s ease-out forwards;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-card h2 {
+            margin: 0;
+            padding: 20px 25px;
+            font-size: 1.6em;
+            display: flex;
+            align-items: center;
+        }
+        
+        .product-card h2 span {
+            font-size: 1.4em;
+            margin-right: 15px;
+        }
+
+        /* --- Seções do Card --- */
+        .card-section {
+            padding: 20px 25px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .product-card > .card-section:last-child {
+            border-bottom: none;
+        }
+
+        .card-section h3 {
+            display: flex;
+            align-items: center;
+            font-size: 1.15em;
+            color: #1a237e;
+            margin: 0 0 15px 0;
+        }
+
+        .card-section h3 span {
+            margin-right: 10px;
+            font-size: 1.3em;
+        }
+
+        /* --- Estilos de Conteúdo (Listas, etc.) --- */
+        p, ul {
+            margin: 0;
+            padding-left: 0;
+            line-height: 1.6;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 8px;
+        }
+
+        ul li::before {
+            content: '›';
+            position: absolute;
+            left: 0;
+            top: -2px;
+            font-weight: bold;
+            font-size: 1.4em;
+            color: #00796b;
+        }
+        
+        ul.nested-list {
+            margin-top: 10px;
+            padding-left: 15px;
+        }
+        
+        ul.nested-list li::before {
+            content: '•';
+            color: #555;
+            font-size: 1em;
+            top: 1px;
+        }
+
+        /* --- Listas de Pontos-Chave --- */
+        ul.key-points li {
+            padding-left: 35px;
+            margin-bottom: 18px;
+        }
+
+        ul.key-points li::before {
+            content: '🌟';
+            position: absolute;
+            left: 0;
+            top: 0px;
+            font-size: 1.3em;
+            color: transparent;
+            text-shadow: 0 0 0 #ffc107;
+        }
+        
+        ul.key-points li strong {
+            display: block;
+            color: #0d47a1;
+            font-size: 1.05em;
+        }
+        
+        ul.key-points li .argument {
+            font-style: italic;
+            color: #455a64;
+            padding-left: 10px;
+            border-left: 3px solid #b3e5fc;
+            margin-top: 5px;
+        }
+        
+        /* --- Lista de Preços --- */
+        ul.price-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        ul.price-list li {
+            padding-left: 0;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            font-size: 1.05em;
+        }
+
+        ul.price-list li::before {
+            content: none;
+        }
+        
+        ul.price-list li span {
+            font-size: 1.5em;
+            margin-right: 12px;
+            line-height: 1;
+        }
+        
+        .price-note {
+            font-size: 0.9em;
+            font-style: italic;
+            color: #555;
+            margin-top: 15px;
+            padding-left: 5px;
+        }
+
+
+        /* --- Temas de Cor por Produto --- */
+        
+        #muscular h2 { background-color: #ffebee; color: #c62828; }
+        #muscular .card-section h3 { color: #c62828; }
+        #muscular ul li::before { color: #c62828; }
+        #muscular ul.key-points li strong { color: #c62828; }
+
+        #cal h2 { background-color: #e3f2fd; color: #0d47a1; }
+        #cal .card-section h3 { color: #0d47a1; }
+        #cal ul li::before { color: #0d47a1; }
+        #cal ul.key-points li strong { color: #0d47a1; }
+
+        #d3 h2 { background-color: #fff3e0; color: #e65100; }
+        #d3 .card-section h3 { color: #e65100; }
+        #d3 ul li::before { color: #e65100; }
+        #d3 ul.key-points li strong { color: #e65100; }
+        
+        #descon h2 { background-color: #e0f7fa; color: #006064; }
+        #descon .card-section h3 { color: #006064; }
+        #descon ul li::before { color: #006064; }
+        #descon ul.key-points li strong { color: #006064; }
+        #descon ul.key-points li .argument { border-left-color: #80deea; }
+
+        #alivium-infantil h2 { background-color: #e0f2f1; color: #004d40; }
+        #alivium-infantil .card-section h3 { color: #004d40; }
+        #alivium-infantil ul li::before { color: #004d40; }
+        #alivium-infantil ul.key-points li strong { color: #004d40; }
+        
+        #alivium-adulto h2 { background-color: #ffebee; color: #c62828; }
+        #alivium-adulto .card-section h3 { color: #c62828; }
+        #alivium-adulto ul li::before { color: #c62828; }
+        #alivium-adulto ul.key-points li strong { color: #c62828; }
+
+        /* --- Lisador --- */
+        #lisador-tripla h2 { background-color: #fff3e0; color: #e65100; }
+        #lisador-tripla .card-section h3 { color: #e65100; }
+        #lisador-tripla ul li::before { color: #e65100; }
+        #lisador-tripla ul.key-points li strong { color: #e65100; }
+
+        #lisador-dip h2 { background-color: #ffebee; color: #c62828; }
+        #lisador-dip .card-section h3 { color: #c62828; }
+        #lisador-dip ul li::before { color: #c62828; }
+        #lisador-dip ul.key-points li strong { color: #c62828; }
+
+        #lisador-colica h2 { background-color: #fff8e1; color: #f57f17; }
+        #lisador-colica .card-section h3 { color: #f57f17; }
+        #lisador-colica ul li::before { color: #f57f17; }
+        #lisador-colica ul.key-points li strong { color: #f57f17; }
+        
+        #lisador-muscular h2 { background-color: #ede7f6; color: #4527a0; }
+        #lisador-muscular .card-section h3 { color: #4527a0; }
+        #lisador-muscular ul li::before { color: #4527a0; }
+        #lisador-muscular ul.key-points li strong { color: #4527a0; }
+
+        /* --- AINEs --- */
+        #kelac h2 { background-color: #f3e5f5; color: #6a1b9a; }
+        #kelac .card-section h3 { color: #6a1b9a; }
+        #kelac ul li::before { color: #6a1b9a; }
+        #kelac ul.key-points li strong { color: #6a1b9a; }
+        #kelac ul.key-points li .argument { border-left-color: #e1bee7; }
+
+        #maxsulid h2 { background-color: #e0f2f1; color: #004d40; }
+        #maxsulid .card-section h3 { color: #004d40; }
+        #maxsulid ul li::before { color: #004d40; }
+        #maxsulid ul.key-points li strong { color: #004d40; }
+        #maxsulid ul.key-points li .argument { border-left-color: #b2dfdb; }
+
+        #ecoxe h2 { background-color: #eceff1; color: #37474f; }
+        #ecoxe .card-section h3 { color: #37474f; }
+        #ecoxe ul li::before { color: #37474f; }
+        #ecoxe ul.key-points li strong { color: #37474f; }
+        #ecoxe ul.key-points li .argument { border-left-color: #cfd8dc; }
+
+        /* --- Diprospan --- */
+        #diprospan h2 { background-color: #fce4ec; color: #ad1457; }
+        #diprospan .card-section h3 { color: #ad1457; }
+        #diprospan ul li::before { color: #ad1457; }
+        #diprospan ul.key-points li strong { color: #ad1457; }
+        #diprospan ul.key-points li .argument { border-left-color: #f8bbd0; }
+
+        /* --- Alergia/Respiratório/Gastro --- */
+        #alektos h2 { background-color: #e1f5fe; color: #01579b; }
+        #alektos .card-section h3 { color: #01579b; }
+        #alektos ul li::before { color: #01579b; }
+        #alektos ul.key-points li strong { color: #01579b; }
+        #alektos ul.key-points li .argument { border-left-color: #b3e5fc; }
+
+        #amome h2 { background-color: #ffccbc; color: #d84315; }
+        #amome .card-section h3 { color: #d84315; }
+        #amome ul li::before { color: #d84315; }
+        #amome ul.key-points li strong { color: #d84315; }
+        #amome ul.key-points li .argument { border-left-color: #ffab91; }
+
+        #rinosoro h2 { background-color: #f1f8e9; color: #33691e; }
+        #rinosoro .card-section h3 { color: #33691e; }
+        #rinosoro ul li::before { color: #33691e; }
+        #rinosoro ul.key-points li strong { color: #33691e; }
+        #rinosoro ul.key-points li .argument { border-left-color: #dcedc8; }
+
+        #predsim h2 { background-color: #fffde7; color: #f57f17; }
+        #predsim .card-section h3 { color: #f57f17; }
+        #predsim ul li::before { color: #f57f17; }
+        #predsim ul.key-points li strong { color: #f57f17; }
+        #predsim ul.key-points li .argument { border-left-color: #fff9c4; }
+        
+        #melatonum h2 { background-color: #e8eaf6; color: #3f51b5; }
+        #melatonum .card-section h3 { color: #3f51b5; }
+        #melatonum ul li::before { color: #3f51b5; }
+        #melatonum ul.key-points li strong { color: #3f51b5; }
+        #melatonum ul.key-points li .argument { border-left-color: #c5cae9; }
+        
+        #ondif h2 { background-color: #ffecb3; color: #ff6f00; }
+        #ondif .card-section h3 { color: #ff6f00; }
+        #ondif ul li::before { color: #ff6f00; }
+        #ondif ul.key-points li strong { color: #ff6f00; }
+        #ondif ul.key-points li .argument { border-left-color: #ffe082; }
+
+        #dramin h2 { background-color: #ffebf1; color: #9c27b0; }
+        #dramin .card-section h3 { color: #9c27b0; }
+        #dramin ul li::before { color: #9c27b0; }
+        #dramin ul.key-points li strong { color: #9c27b0; }
+        #dramin ul.key-points li .argument { border-left-color: #e1bee7; }
+        
+        #esol h2 { background-color: #c8e6c9; color: #2e7d32; }
+        #esol .card-section h3 { color: #2e7d32; }
+        #esol ul li::before { color: #2e7d32; }
+        #esol ul.key-points li strong { color: #2e7d32; }
+        #esol ul.key-points li .argument { border-left-color: #a5d6a7; }
+        
+        #pratium h2 { background-color: #fff3e0; color: #e65100; }
+        #pratium .card-section h3 { color: #e65100; }
+        #pratium ul li::before { color: #e65100; }
+        #pratium ul.key-points li strong { color: #e65100; }
+
+
+        #price-summary h2 {
+            background-color: #e8f5e9; /* Light Green */
+            color: #1b5e20; /* Dark Green */
+        }
+        #price-summary .card-section h3 {
+            color: #1a237e; /* Cor padrão do H3 */
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Manual de Vendas Mantecorp</h1>
+    </header>
+
+    <nav id="product-nav">
+        <a class="all-link active" data-id="all" onclick="showProduct('all')">Mostrar Todos</a>
+        <a data-id="muscular" onclick="showProduct('muscular')"><span>💪</span> Addera + Muscular</a>
+        <a data-id="cal" onclick="showProduct('cal')"><span>🦴</span> Addera Cal</a>
+        <a data-id="d3" onclick="showProduct('d3')"><span>☀️</span> Addera D3</a>
+        <a data-id="descon" onclick="showProduct('descon')"><span>🌬️</span> Descon</a>
+        <a data-id="alivium-infantil" onclick="showProduct('alivium-infantil')"><span>👶</span> Alivium Infantil</a>
+        <a data-id="alivium-adulto" onclick="showProduct('alivium-adulto')"><span>💊</span> Alivium Adulto</a>
+        <a data-id="lisador-tripla" onclick="showProduct('lisador-tripla')"><span>A3</span> Lisador (Tripla)</a>
+        <a data-id="lisador-dip" onclick="showProduct('lisador-dip')"><span>💧</span> Lisador Dip (1g)</a>
+        <a data-id="lisador-colica" onclick="showProduct('lisador-colica')"><span>🌀</span> Lisador Cólica</a>
+        <a data-id="lisador-muscular" onclick="showProduct('lisador-muscular')"><span>🏃</span> Lisador Muscular</a>
+        <a data-id="kelac" onclick="showProduct('kelac')"><span>⚡</span> Kelac (Cetorolaco)</a>
+        <a data-id="maxsulid" onclick="showProduct('maxsulid')"><span>🔥</span> MaxSulid (Nimesulida)</a>
+        <a data-id="ecoxe" onclick="showProduct('ecoxe')"><span>🎯</span> Ecoxe (Etoricoxibe)</a>
+        <a data-id="alektos" onclick="showProduct('alektos')"><span>🤧</span> Alektos</a>
+        <a data-id="amome" onclick="showProduct('amome')"><span>🎯</span> Amome</a>
+        <a data-id="rinosoro" onclick="showProduct('rinosoro')"><span>🌊</span> Rinosoro</a>
+        <a data-id="predsim" onclick="showProduct('predsim')"><span>🤒</span> PredSim</a>
+        <a data-id="diprospan" onclick="showProduct('diprospan')"><span>💉</span> Diprospan</a>
+        <a data-id="melatonum" onclick="showProduct('melatonum')"><span>💤</span> Melatonum</a>
+        <a data-id="ondif" onclick="showProduct('ondif')"><span>🧡</span> Ondif (Filme)</a>
+        <a data-id="dramin" onclick="showProduct('dramin')"><span>🚀</span> Dramin (Gastro)</a>
+        <a data-id="esol" onclick="showProduct('esol')"><span>💚</span> Esol (Gastro)</a>
+        <a data-id="pratium" onclick="showProduct('pratium')"><span>🦟</span> Pratium (Paracetamol)</a>
+        
+        <a class="price-link" data-id="price" onclick="showProduct('price')"><span>💰</span> Resumo de Preços</a>
+    </nav>
+
+    <main>
+        
+        <section class="product-card" id="muscular">
+            <h2><span>💪</span> Addera + Muscular (com HMB)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Suplemento alimentar que possui em sua formulação o metabólito **HMB** (hidroximetilbutirato) e **2.000 UI de Vitamina D**.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Pó:** Caixas com 30 sachês. Sabor maçã verde.</li>
+                    <li>**Comprimidos:** Frascos com 60 comprimidos revestidos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>🛍️</span> **Pó (30 sachês):** ~ R$ 295,50 (Drogasil)</li>
+                    <li><span>💊</span> **Comprimidos (60 cpr):** ~ R$ 295,50 (Drogasil)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <ul>
+                    <li>Auxilia no **funcionamento muscular** e na **redução da degradação do músculo**.</li>
+                    <li>Ideal para dois públicos-alvo:
+                        <ul class="nested-list">
+                            <li>**Reconstrução (30+):** Consumidor que busca ganho de massa muscular e recuperação pós-exercício.</li>
+                            <li>**Preservação (50+):** Pacientes com **sarcopenia** (perda de massa muscular), visando recuperar a perda e frear o progresso.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                <ul>
+                    <li>**Pó:** 1 sachê ao dia.</li>
+                    <li>**Comprimidos:** 2 comprimidos ao dia.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <ul>
+                    <li>Extima (Apsen)</li>
+                    <li>Progress (Aché)</li>
+                    <li>Sarcopen (Biolab)</li>
+                    <li>Sarcoplex (Biolab)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>EXCLUSIVO: ÚNICA APRESENTAÇÃO EM COMPRIMIDOS</strong>
+                        É o único produto do segmento disponível em comprimidos, uma **apresentação exclusiva no mercado**. Ideal para pacientes com aversão a sachês.
+                    </li>
+                    <li>
+                        <strong>O PODER DO HMB (3g)</strong>
+                        Addera + Muscular entrega **3g de HMB**, o **metabólito ativo da Leucina**. Os concorrentes (Extima, Progress, Sarcopen) entregam apenas **Leucina (840mg)**, que é **insuficiente**.
+                        <div class="argument">
+                            **Argumento:** Seria preciso consumir mais de 600g de proteína (ou 60g de Leucina) para produzir os 3g de HMB que Addera + Muscular entrega pronto.
+                        </div>
+                    </li>
+                    <li>
+                        <strong>DOSE SUPERIOR DE VITAMINA D</strong>
+                        Possui **2.000 UI de Vitamina D**, que auxilia no funcionamento muscular. Concorrentes como Extima, Progress e Sarcopen possuem apenas 200 UI.
+                    </li>
+                    <li>
+                        <strong>COMPROVAÇÃO CIENTÍFICA</strong>
+                        Estudos mostram que a **suplementação combinada de HMB de cálcio com Vitamina D3** pode fornecer uma proteção exclusiva para a população mais idosa na manutenção da força, qualidade e função muscular.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="cal">
+            <h2><span>🦴</span> Addera Cal</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Suplemento alimentar com formulação completa para a saúde óssea: **Cálcio Citrato Malato (CCM)**, **Vitamina D** (1.000 ou 2.000 UI), **Vitamina K2** e **Magnésio**.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Addera Cal 1.000 UI:** Embalagens com 30 ou 60 comprimidos revestidos.</li>
+                    <li>**Addera Cal 2.000 UI:** Embalagens com 30 ou 60 comprimidos revestidos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <p>Valores encontrados online:</p>
+                <br>
+                <ul class="price-list">
+                    <li><span>💊</span> **1.000 UI (30 cpr):** ~ R$ 83,66 (Drogasil)</li>
+                    <li><span>💊</span> **2.000 UI (30 cpr):** ~ R$ 92,30 (Drogasil)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <ul>
+                    <li>Ideal para pacientes que necessitam de suplementação de cálcio em quadros de **osteoporose/osteopenia**.</li>
+                    <li>Indicado para situações em que a ingestão de cálcio e outros nutrientes (Vit D, K2, Magnésio) não é adequada.</li>
+                    <li>Auxilia na **formação e manutenção de ossos e dentes** e no funcionamento muscular.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                <ul>
+                    <li>**Addera Cal 1.000 UI:** Ingerir 1 comprimido ao dia.</li>
+                    <li>**Addera Cal 2.000 UI:** Ingerir 1 comprimido ao dia.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <ul>
+                    <li>Fixare (EMS)</li>
+                    <li>Prosso (Eurofarma)</li>
+                    <li>Os-Cal (Sanofi)</li>
+                    <li>Linha Caldê (Marjan)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>A FÓRMULA 4-EM-1 (O TIME PERFEITO)</strong>
+                        Addera Cal tem a fórmula mais completa, entregando os 4 componentes essenciais para o osso:
+                        <ul class="nested-list">
+                            <li>**Cálcio (CCM):** O "Tijolo".</li>
+                            <li>**Vitamina D:** O "Portal" (aumenta a absorção).</li>
+                            <li>**Vitamina K2:** O "Transporte" (tira o cálcio da circulação e leva ao osso).</li>
+                            <li>**Magnésio:** O "Cimento" (ajuda na **fixação** do cálcio).</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>CÁLCIO SUPERIOR (CCM vs. Carbonato)</strong>
+                        Utiliza **Cálcio Citrato Malato (CCM)**, a forma superior de cálcio.
+                        <div class="argument">
+                            **Argumento vs. Os-Cal/Caldê:** O CCM **não depende de acidez** estomacal, causa **menos constipação**, pode ser tomado a **qualquer hora** e **não aumenta o risco de pedra nos rins**.
+                        </div>
+                    </li>
+                    <li>
+                        <strong>SUPERIOR AOS CONCORRENTES COM CCM</strong>
+                        <ul class="nested-list">
+                            <li>**vs. Fixare:** Fixare tem apenas 200 UI de Vit D. Addera Cal oferece **1.000 UI ou 2.000 UI**.</li>
+                            <li>**vs. Prosso:** Prosso tem apenas 100 UI de Vit D e **não contém Vitamina K2 nem Magnésio**. Addera Cal é a fórmula completa.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>TECNOLOGIA OPADRY II</strong>
+                        Revestimento que torna o comprimido **mais liso e fácil de deglutir**, aumentando a adesão de pacientes idosos.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="d3">
+            <h2><span>☀️</span> Addera D3 (Vitamina D Isolada)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>**A marca líder de Vitamina D no Brasil**. Medicamento à base de Colecalciferol (Vitamina D3), a primeira vitamina D isolada lançada no país.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <p>O **portfólio mais completo do mercado**:</p>
+                <br>
+                <strong>Gotas:</strong>
+                <ul class="nested-list">
+                    <li>132 UI/gota, 400 UI/gota, 600 UI/gota, 1.000 UI/gota.</li>
+                </ul>
+                <br>
+                <strong>Comprimidos/Cápsulas:</strong>
+                <ul class="nested-list">
+                    <li>1.000 UI, 2.000 UI, 5.000 UI, 7.000 UI, 10.000 UI, e 50.000 UI.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <p>Valores com desconto (principais SKUs):</p>
+                <br>
+                <ul class="price-list">
+                    <li><span>💊</span> **7.000 UI (30 cáps):** ~ R$ 138,54 (Drogasil)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <ul>
+                    <li>Prevenção e tratamento auxiliar na **desmineralização óssea** (ex: osteoporose).</li>
+                    <li>Prevenção de **quedas e fraturas em idosos** com deficiência de Vitamina D.</li>
+                    <li>Suplementação em dietas restritivas e inadequadas.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                <p>Flexibilidade total para Ataque ou Manutenção:</p>
+                <br>
+                <strong>Doses de Manutenção:</strong>
+                <ul class="nested-list">
+                    <li>1.000, 2.000 ou 5.000 UI: 1 cpr/cápsula **ao dia**.</li>
+                    <li>7.000 ou 10.000 UI: 1 cpr/cápsula **por semana**.</li>
+                </ul>
+                <br>
+                <strong>Doses de Ataque (Correção):</strong>
+                <ul class="nested-list">
+                    <li>7.000 UI: 1 cpr **ao dia** (por 6-8 semanas).</li>
+                    <li>50.000 UI: 1 cpr/cápsula **por semana** (por 6-8 semanas).</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <ul>
+                    <li>Dprev (Myralis)</li>
+                    <li>Doss (Biolab)</li>
+                    <li>Sany D (Aché)</li>
+                    <li>Depura (Sanofi)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>A MARCA LÍDER E Nº1</strong>
+                        Addera D3 é a **primeira Vitamina D isolada do Brasil**, **líder de mercado** e a **marca mais prescrita pelos médicos**. "Addera" é sinônimo de Vitamina D.
+                    </li>
+                    <li>
+                        <strong>O PORTFÓLIO MAIS COMPLETO DO MERCADO</strong>
+                        Nenhum concorrente tem a amplitude de doses de Addera.
+                        <div class="argument">
+                            **Argumento:** Permite ao médico tratar **todos os perfis de pacientes** com a mesma marca: Manutenção diária/semanal, Ataque diário/semanal, e Pacientes Especiais.
+                        </div>
+                    </li>
+                    <li>
+                        <strong>QUALIDADE NAS GOTAS</strong>
+                        A apresentação em gotas é **sem corante, sem açúcar e sem sabor**, ideal para pacientes com restrições ou uso pediátrico.
+                    </li>
+                    <li>
+                        <strong>FOCO EM ADESÃO</strong>
+                        Oferece **Packs Econômicos** (Leve 90 Pague 60) nas apresentações de maior giro (7.000 UI e 50.000 UI), garantindo a adesão ao tratamento.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="descon">
+            <h2><span>🌬️</span> Descon</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição e Formulação</h3>
+                <p>Descon é um medicamento para o **alívio rápido dos sintomas da Congestão Nasal**, com **início de ação a partir de 15 minutos**.</p>
+                <p style="margin-top: 10px;">Possui dupla-ação (descongestionante e antialérgica), com ação vasoconstritora, reduzindo edema e secreções nasais.</p>
+                <br>
+                <p><strong>Formulação (base Xarope/Gotas):</strong></p>
+                <ul class="nested-list">
+                    <li>
+                        <strong>Cloridrato de Fenilefrina:</strong> Descongestionante nasal (Simpaticomimético).
+                    </li>
+                    <li>
+                        <strong>Maleato de Bronfeniramina:</strong> Componente antialérgico (Anti-histamínico de 1ª geração).
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>Descon 0,4mg/ml + 1mg/ml Sabor Uva Xarope 120ml.</li>
+                    <li>Descon Solução Gotas Sabor Uva 20ml.</li>
+                    <li>Descon 12mg + 15mg 12 Comprimidos Revestidos.</li>
+                    <li>Descon 12mg Blister 4 Comprimidos Revestidos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>🍾</span> **Xarope (120ml):** ~ R$ 21,73 (Drogasil)</li>
+                    <li><span>💧</span> **Gotas (20ml):** ~ R$ 16,39 (Drogal)</li>
+                    <li><span>💊</span> **Comprimidos (12 cpr):** ~ R$ 27,33 (Drogasil)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <ul>
+                    <li>Alivia os sintomas de: <strong>Rinite e Sinusite, Congestão Nasal, Gripes e Resfriados</strong>.</li>
+                    <li>Foco no ciclo: Recuperar a demanda médica com foco em **Clínico Geral (CLG)** e **Pediatria (PED)**.</li>
+                    <li>Uso adulto e pediátrico <strong>acima de 2 anos</strong>.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                
+                <p><strong>Gotas (Crianças acima de 2 anos):</strong></p>
+                <ul class="nested-list" style="margin-bottom: 15px;">
+                    <li>Duas gotas por kg de peso (como dose diária total), dividida em três vezes ao dia.</li>
+                    <li>(1mL = 20 gotas).</li>
+                    <li>Dosagem máxima diária limitada a 60 gotas.</li>
+                </ul>
+
+                <p><strong>Xarope:</strong></p>
+                <ul class="nested-list" style="margin-bottom: 15px;">
+                    <li><strong>Crianças acima de 2 anos:</strong> ¼ a ½ copo dosador, 4x ao dia (2,5mL a 5mL).</li>
+                    <li><strong>Adultos:</strong> 1 a 1 ½ copos dosadores, 3 a 4 vezes ao dia (10mL a 15mL).</li>
+                </ul>
+
+                <p><strong>Comprimido:</strong></p>
+                <ul class="nested-list">
+                    <li>1 comprimido pela manhã e 1 comprimido à noite.</li>
+                    <li>Dosagem máxima diária limitada a 2 comprimidos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <p><strong>Concorrente Direto:</strong></p>
+                <ul class="nested-list">
+                    <li><strong>Decongex Plus (Aché)</strong></li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Estratégia de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>AÇÃO RÁPIDA (Tomou, Descongestionou)</strong>
+                        Início de ação a partir de **15 minutos**. Mensagem essencial: "Descon, tomou descongestionou".
+                    </li>
+                    <li>
+                        <strong>MAIS SEGURO (Fórmula Limpa)</strong>
+                        Fórmula de Xarope e Gotas são **livres de parabenos, corantes e lactose**. A apresentação **Gotas** também **não contém açúcar**.
+                    </li>
+                    <li>
+                        <strong>FOCO EM COMPRIMIDOS</strong>
+                        Diferenciais do Comprimido: **comprimidos revestidos** de fácil deglutição e **liberação prolongada**, garantindo alívio dos sintomas durante todo o dia.
+                    </li>
+                    <li>
+                        <strong>SINERGIA (COMBINAÇÃO PERFEITA)</strong>
+                        Promover a associação com **Rinosoro** (ação tópica) para uma solução completa de descongestionantes (Descon: ação sistêmica).
+                    </li>
+                    <li>
+                        <strong>ATRATIVO: ACESSIBILIDADE</strong>
+                        O preço do Descon é **15% inferior ao do Decongex**.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="alivium-infantil">
+            <h2><span>👶</span> Alivium Portfólio Infantil (Ibuprofeno)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Portfólio pediátrico completo de Ibuprofeno para febre e dor: Gotas (100mg/mL e 50mg/mL), Suspensão Oral (30mg/mL) e Gota Concentrada (GC 200mg/mL).</p>
+                <p style="margin-top: 10px;">Uso adulto e pediátrico a partir de 6 meses.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Gotas 100mg/mL:** Frasco 20mL (Sabor Frutas).</li>
+                    <li>**Gotas 50mg/mL:** Frasco 30mL (Sabor Tutti Frutti).</li>
+                    <li>**Suspensão 30mg/mL:** Frasco 100mL + Seringa (Sabor Frutas).</li>
+                    <li>**GC Gotas 200mg/mL:** Frasco 20mL (Sabor Tutti Frutti).</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💧</span> **100mg/mL (Gotas 20mL):** ~ R$ 40,59 (Drogasil/Drogal)</li>
+                    <li><span>💧</span> **GC 200mg/mL (Gotas 20mL):** ~ R$ 62,39 (Drogasil)</li>
+                    <li><span>🍾</span> **30mg/mL (Suspensão 100mL):** ~ R$ 66,20 (Drogal)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação e Posicionamento</h3>
+                <ul>
+                    <li>**Maior abrangência terapêutica:** Ibuprofeno age na **inflamação** (causa), não apenas na febre e dor (sintomas), reduzindo vermelhidão, edema e desconforto.</li>
+                    <li>**GC 200mg:** Dose **Anti-inflamatória** (a partir de 20 mg/kg). Indicado para dores e inflamações em crianças e adolescentes a partir de 6 meses.</li>
+                    <li>**Contexto Sazonal:** Ideal para quadros virais (VSR, Influenza, Rinovírus) com febre e dor (especialmente dor de garganta).</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                <ul>
+                    <li>**Dose Padrão:** 5 a 10mg/kg/dose.</li>
+                    <li>**100mg/mL (1 gota=10mg):** 1 gota/kg/dose, 3 a 4x ao dia (6-8h).</li>
+                    <li>**50mg/mL (1 gota=5mg):** 1 a 2 gotas/kg/dose, 3 a 4x ao dia (6-8h).</li>
+                    <li>**30mg/mL (Suspensão):** 1 a 7mL/dose (conforme bula), 3 a 4x ao dia (6-8h).</li>
+                    <li>**GC 200mg/mL:** Dosagem padrão de 1 gota/kg.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <p><strong>Principais:</strong> Novalgina (Dipirona), Tylenol (Paracetamol), Profenid (Cetoprofeno).</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>AÇÃO RÁPIDA ANTI-INFLAMATÓRIA</strong>
+                        Início de ação a partir de **10 minutos**. Mais rápido que Novalgina (20-30 min), Tylenol (30-60 min) e Profenid (20-30 min).
+                    </li>
+                    <li>
+                        <strong>EXCELENTE PERFIL DE SEGURANÇA (Fórmula Limpa)</strong>
+                        **Fórmula limpa é segurança:** sem corantes, sem açúcar e menos tóxico que a concorrência (ex: Tylenol).
+                    </li>
+                    <li>
+                        <strong>SUPERIORIDADE VS. PROFENID (GC)</strong>
+                        GC a partir de **6 meses** (Profenid a partir de 1 ano). Livre de parabenos. **Menores riscos gastrointestinais e cardiovasculares** e **único AINE aprovado pelo FDA para crianças**.
+                    </li>
+                    <li>
+                        <strong>ESTRATÉGIA DE PADRONIZAÇÃO</strong>
+                        Usar a fórmula limpa como argumento para **padronização em clínicas, consultórios e hospitais pediátricos** e para o retorno de **prescritores abandonadores**.
+                    </li>
+                    <li>
+                        <strong>CONTRA INTERCALAÇÃO</strong>
+                        **Intercalar antitérmicos não é necessário** (alinhado SBP e AAP).
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="alivium-adulto">
+            <h2><span>💊</span> Alivium Adulto (Cápsulas Líquidas)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Portfólio adulto (Ibuprofeno 400mg e 600mg) em **Cápsulas Líquidas** (ação em 10 min).</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Cápsulas Líquidas 400mg:** Caixas com 3, 8, 10 ou 20 cápsulas.</li>
+                    <li>**Cápsulas Líquidas 600mg:** Caixa com 10 cápsulas (Venda Sob Prescrição).</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **Cáps. 400mg (8 cáps):** ~ R$ 23,99 (Drogasil)</li>
+                    <li><span>💊</span> **Cáps. 400mg (10 cáps):** ~ R$ 31,19 (Drogasil)</li>
+                    <li><span>💊</span> **Cáps. 400mg (20 cáps):** ~ R$ 52,99 (Drogasil)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <ul>
+                    <li>**Dores Inflamatórias Adultas:** Dor de garganta, dores musculares, mialgia viral, cefaleia e síndromes gripais.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                <ul>
+                    <li>**400mg (Cápsula):** 1 cápsula, a cada 6 a 8 horas.</li>
+                    <li>**600mg (Cápsula):** 1 cápsula, 3 a 4 vezes ao dia (a cada 6-8h).</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <p><strong>Cápsulas Líquidas:</strong> Advil 400mg, Buscofem 400mg.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>TECNOLOGIA CÁPSULA LÍQUIDA (AÇÃO EM 10 MIN)</strong>
+                        Início de ação em **10 minutos**.
+                    </li>
+                    <li>
+                        <strong>TRATAMENTO COMPLETO (600MG)</strong>
+                        **Dor de garganta?** Alivium 600 mg trata a dor e a inflamação com eficácia. Reforçar o posicionamento da SKU **600mg** para adultos com dor inflamatória.
+                    </li>
+                    <li>
+                        <strong>COMBINAÇÃO ESTRATÉGICA</strong>
+                        Associar com Hexomedine: alívio local e sistêmico, combinação completa para dor orofaríngea.
+                    </li>
+                    <li>
+                        <strong>EXCLUSIVIDADE: ÚNICO 600MG LÍQUIDO</strong>
+                        Alivium 600mg é o **primeiro e único** Ibuprofeno 600mg em Cápsulas Líquidas do mercado.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="lisador-tripla">
+            <h2><span>A3</span> Lisador (Tripla Associação)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Fórmula com **Dipirona** (Analgésico), **Prometazina** (Anti-histamínico) e **Adifenina** (Antiespasmódico).</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>Cartucho com 16 e 24 comprimidos.</li>
+                    <li>Blíster com 4 e 8 comprimidos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **16 Comprimidos:** ~ R$ 46,14 (Drogasil)</li>
+                    <li><span>💊</span> **24 Comprimidos:** ~ R$ 60,39 (Drogasil)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <ul>
+                    <li>Dores moderadas a intensas, especialmente no **pós-operatório**.</li>
+                    <li>**Resgate de dor crônica**.</li>
+                    <li>Controle de dores intensas como cólicas renais, hepáticas e menstruais.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                <ul>
+                    <li>**Adultos:** 1 a 2 comprimidos, de 6 em 6h.</li>
+                    <li>**Crianças (acima de 12 anos):** 1 comprimido, de 6 em 6h.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <ul>
+                    <li>Concorrentes indiretos: Analgésicos potentes (ex: Tramadol, associações com codeína) ou AINEs para pós-operatório.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>AÇÃO TRIPLA "A3"</strong>
+                        Associação potente (Analgésico, Anti-histamínico e Antiespasmódico).
+                    </li>
+                    <li>
+                        <strong>RECEITA BLINDADA</strong>
+                        Lisador (tripla associação) **NÃO TEM GENÉRICO**, o que garante a receita e protege o receituário do médico.
+                    </li>
+                    <li>
+                        <strong>FOCO PÓS-OPERATÓRIO/DOR CRÔNICA</strong>
+                        Manter a força no **pós-operatório** e no **resgate de dor crônica**.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="lisador-dip">
+            <h2><span>💧</span> Lisador Dip (Dipirona 1g)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>A potência de 1g de Dipirona Monoidratada, um dos mais potentes analgésicos não opioides.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Comprimidos:** Cartucho com 10 e 20 comprimidos (1g).</li>
+                    <li>**Gotas:** Frasco 20ml (500mg/mL).</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **10 Comprimidos (1g):** ~ R$ 20,78 (Drogasil)</li>
+                    <li><span>💧</span> **Gotas (20mL - 500mg/mL):** ~ R$ 27,49 (Drogasil/Drogal)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <ul>
+                    <li>Alívio de dores em geral de qualquer intensidade, inclusive as mais fortes.</li>
+                    <li>Atua em **diferentes intensidades de dor**, oferecendo versatilidade.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                <p>Adultos e adolescentes (acima de 15 anos):</p>
+                <ul class="nested-list">
+                    <li>**Comprimidos (1g):** ½ a 1 comprimido, até 4x ao dia.</li>
+                    <li>**Gotas (500mg/mL):** 20 a 40 gotas, até 4x ao dia.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <ul>
+                    <li>Novalgina 1g (Sanofi)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>O MAIS FORTE ANALGÉSICO NÃO OPIOIDE</strong>
+                        Apresenta a potência da dose de 1g de dipirona.
+                    </li>
+                    <li>
+                        <strong>VERSATILIDADE NA ESCADA DA DOR</strong>
+                        Indicado em todos os 3 degraus da Escada da Dor da OMS (da dor leve à intensa), como analgésico de base ou em associação.
+                    </li>
+                    <li>
+                        <strong>FOCO NA PRESCRIÇÃO (TROCA DE MARCA)</strong>
+                        Abordagem "Dr., como você prescreve dipirona 1g?". Reverter o cenário de "dipirona 1g" para garantir o sell-out. **Lisador Dip é a dipirona 1g do receituário!**
+                    </li>
+                    <li>
+                        <strong>SINERGIA ESTRATÉGICA (CASADINHA AINES)</strong>
+                        Associar Lisador Dip com AINEs (Ecoxe ou Maxsulid) para um controle efetivo da dor, já que é comum o médico associar os dois no receituário.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="lisador-colica">
+            <h2><span>🌀</span> Lisador Cólica</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Dupla ação contra cólica e dor. Associa Dipirona (250mg) e Butilbrometo de Escopolamina (10mg).</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Comprimidos Revestidos:** Caixa com 20 comprimidos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **20 Comprimidos:** ~ R$ 19,59 - R$ 25,83 (Drogal/Drogasil)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <p>Eficaz no alívio de dores abdominais e cólicas de diferentes etiologias (gastrointestinais, renais, biliares e dismenorreia).</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                <ul>
+                    <li>**Uso Adulto:** 1 a 2 comprimidos, até 4x ao dia.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <ul>
+                    <li>Buscopan Composto (similar)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>AÇÃO SINÉRGICA 2 EM 1</strong>
+                        Combina a ação **Analgésica** da Dipirona com a ação **Antiespasmódica** da Escopolamina.
+                    </li>
+                    <li>
+                        <strong>MAIS ACESSÍVEL</strong>
+                        Posicionamento de preço estratégico.
+                    </li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="product-card" id="lisador-muscular">
+            <h2><span>🏃</span> Lisador Muscular (Lançamento)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Novo relaxante muscular com associação potente de **dipirona, cafeína e orfenadrina**. **Não contém anti-inflamatório**.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Comprimidos Revestidos:** Caixas com 6 ou 16 comprimidos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **16 Comprimidos:** ~ R$ 24,09 (Drogal)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <p>Solução para **dores musculares** (lombares, cervicalgias, cãibras, cefaleias, enxaquecas, distensões e contraturas musculares).</p>
+                <p style="margin-top: 10px;">**Alvo Principal:** Prescritor de **Ciclobenzaprina**.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Recomendação de Uso)</h3>
+                <ul>
+                    <li>**Uso Adulto e Pediátrico (> 12 anos):** 1 comprimido, 3 a 4 vezes ao dia.</li>
+                    <li>Início de ação a partir de 30 minutos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <p><strong>Mesma Fórmula:</strong> Dorflex / Dorflex Max (Sanofi).</p>
+                <p><strong>Principal Alvo de Troca:</strong> Miosan (Ciclobenzaprina).</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>FÓRMULA POTENTE E DOBRADA</strong>
+                        **2x mais** dipirona, cafeína e orfenadrina (vs Dorflex).
+                    </li>
+                    <li>
+                        <strong>LIBERDADE PRESCRITIVA (SEM AINEs)</strong>
+                        A associação **sem anti-inflamatório** é ideal para pacientes com restrição para o uso de AINEs, permitindo que o médico associe ou não um AINE de sua escolha (Ex: Ecoxe ou Maxsulid).
+                    </li>
+                    <li>
+                        <strong>SEGURANÇA</strong>
+                        Não tem como efeito a **sonolência**.
+                    </li>
+                    <li>
+                        <strong>CUSTO-BENEFÍCIO</strong>
+                        Excelente **custo-benefício** (PMC R$ 28,29).
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="kelac">
+            <h2><span>⚡</span> Kelac (Trometamol Cetorolaco)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição e Classificação</h3>
+                <p>Analgésico AINE (Anti-inflamatório não esteroidal) de **alta potência analgésica**. Classificado como AINE "não seletivo" (inibidor de COX-1 e COX-2).</p>
+                <p style="margin-top: 10px;">**Anti-inflamatório na ORIGEM, Analgésico na PRÁTICA.**</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Comprimido Sublingual 10mg:** Caixa com 20 comprimidos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **SL 10mg (20 cpr):** ~ R$ 75,99 (Drogasil)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação e Posicionamento (CONQUISTAR)</h3>
+                <p>Foco principal em **dor aguda** e **pós-operatório**.</p>
+                <p style="margin-top: 10px;">**Estratégia:** Troca de marca, conquistar os prescritores de cetorolaco.</p>
+                <p style="margin-top: 10px;">**Posicionamento na Escada da Dor:** Pode ser utilizado na **analgesia multimodal em todos os degraus da escada analgésica**.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Estratégia e Mensagens-Chave</h3>
+                <p><strong>Mensagens Essenciais:</strong></p>
+                <ul class="nested-list">
+                    <li>Reforçar que **citorolaco tem um nome: KELAC**.</li>
+                    <li>**Alta potência analgésica**.</li>
+                    <li>Uso na **analgesia multimodal**.</li>
+                    <li>Para todas as receitas Mantecorp, o cetorolaco de escolha precisa ser KELAC.</li>
+                    <li>Crucial investir **INTENSAMENTE** no aumento do awareness da marca (Lançamento).</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>POTÊNCIA ANALGÉSICA MÁXIMA</strong>
+                        O AINE de maior potência analgésica do portfólio.
+                    </li>
+                    <li>
+                        <strong>RÁPIDA AÇÃO SUBLINGUAL</strong>
+                        Início de ação em apenas 15 minutos, crucial para "resgate" da dor.
+                    </li>
+                    <li>
+                        <strong>VERSATILIDADE NA ESCADA DA DOR</strong>
+                        Pode ser utilizado em todos os 3 degraus da escada da OMS.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="maxsulid">
+            <h2><span>🔥</span> MaxSulid 400 (Nimesulida + Betaciclodextrina)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição e Classificação</h3>
+                <p>"Anti-inflamatório RAIZ". É um AINE **preferencial COX-2**.</p>
+                <p style="margin-top: 10px;">A Nimesulida é potencializada pelo carreador **Betaciclodextrina**, garantindo **VELOCIDADE + ENTREGA**.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Comprimidos 400mg:** Caixa com 10 comprimidos.</li>
+                    <li>**Comprimidos 400mg:** Caixa com 30 comprimidos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **400mg (10 cpr):** ~ R$ 42,99 (Drogasil)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação e Posicionamento (BLINDAR)</h3>
+                <p>Foco em **Inflamação** e **Dor aguda leve e moderada**.</p>
+                <p style="margin-top: 10px;">Muito efetivo em processo inflamatório de **tecidos moles** (ORL e GOB).</p>
+                <p style="margin-top: 10px;">Posicionado na Escada da Dor da OMS como **Droga Adjuvante** para **Resgates ou Agudização**.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Estratégia e Mensagens-Chave</h3>
+                <p><strong>Estratégia:</strong> **Blindar e Segmentar** os prescritores de tradicionais. **Reconquistar os prescritores abandonadores**.</p>
+                <p style="margin-top: 10px;">**Mensagens Essenciais:**</p>
+                <ul class="nested-list">
+                    <li>**Ação anti-inflamatória em tecidos moles** (ORL e GOB).</li>
+                    <li>"AINE simples mas com diferencial".</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>TECNOLOGIA DE ENTREGA (BETACICLODEXTRINA)</strong>
+                        O carreador que melhora a absorção e velocidade da Nimesulida.
+                    </li>
+                    <li>
+                        <strong>AINE CORINGA / MARCA REFERENTE</strong>
+                        Anti-inflamatório maduro, com foco em recuperar a liderança.
+                    </li>
+                    <li>
+                        <strong>POSICIONAMENTO COX-2 PREFERENCIAL</strong>
+                        Perfil de segurança gástrica melhor que os não seletivos.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="ecoxe">
+            <h2><span>🎯</span> Ecoxe (Etoricoxibe)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição e Classificação</h3>
+                <p>AINE moderno, **inibidor seletivo da COX-2 (Coxibe)**. Etoricoxibe é a molécula mais moderna de coxibes.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Comprimidos Revestidos 90mg:** Caixa com 14 comprimidos.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **90mg (14 cpr):** ~ R$ 105,99 (Drogasil)</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação e Posicionamento (CRESCER)</h3>
+                <p>Foco em pacientes que precisam de **potência anti-inflamatória** com **segurança gástrica** (seletividade COX-2).</p>
+                <p style="margin-top: 10px;">**Posição Sólida:** Líder em prescrição na **Ortopedia (ORT)**.</p>
+                <p style="margin-top: 10px;">**Alvo de Expansão:** Clínico Geral (CLG) (que ainda prescreve Celecoxibes).</p>
+                <p style="margin-top: 10px;">Posicionado na Escada da Dor da OMS como **Droga Adjuvante** para **Resgates ou Agudização**.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Estratégia e Mensagens-Chave</h3>
+                <p><strong>Estratégia:</strong> **Troca de marca** (conquistar todos os prescritores de ETORICOXIBE) e **conceito** (expandir base de prescritores de CELECOXIBE).</p>
+                <p style="margin-top: 10px;">**Vantagens vs Celecoxibe:**</p>
+                <ul class="nested-list">
+                    <li>**Posologia cômoda** (1x ao dia).</li>
+                    <li>**Rápido início de ação** (~30 minutos).</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>SELETIVIDADE COX-2 (SEGURANÇA GÁSTRICA)</strong>
+                        Melhor perfil de segurança gastrointestinal.
+                    </li>
+                    <li>
+                        <strong>A MOLÉCULA MAIS MODERNA</strong>
+                        Etoricoxibe tem diversas vantagens e benefícios vs Celecoxibe.
+                    </li>
+                    <li>
+                        <strong>FOCO NA EXPANSÃO</strong>
+                        Apesar de ser líder na ORT, precisamos acelerar no CLG.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="alektos">
+            <h2><span>🤧</span> Alektos (Bilastina)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Anti-histamínico (Bilastina), a **molécula mais moderna**.</p>
+                <p style="margin-top: 10px;">A Bilastina é tão segura quanto a Fexofenadina, **não causa interferência cerebral** e **preserva o desenvolvimento cognitivo**.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <p>Portfólio completo para diferentes necessidades:</p>
+                <ul>
+                    <li>**Alektos 20mg:** Comprimidos (**Core da marca**).</li>
+                    <li>**Alektos Ped:** Solução Oral.</li>
+                    <li>**Alektos Derm:** Loção Hidratante (200ml e **450ml - Embalagem Econômica**).</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **Comprimidos 20mg (20 cpr):** ~ R$ 72,99</li>
+                    <li><span>🍾</span> **Solução Oral Ped (120mL):** ~ R$ 80,99</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação e Estratégia</h3>
+                <p>Estar presente em **toda a jornada alérgica** (Dermatite Atópica, Alergia Alimentar, Rinite, Asma).</p>
+                <p style="margin-top: 10px;">**Estratégia:** Foco na **blindagem dos prescritores** e intensificar o foco no **Alektos Comprimido** (core da marca).</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <ul>
+                    <li>Fexofenadina (Concorrente de segurança).</li>
+                    <li>Bixlyn (Aché), Hisbila (Momenta).</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>SEGURANÇA NEUROLÓGICA (BILASTINA)</strong>
+                        A Bilastina **não tem interferência cerebral** e **preserva o desenvolvimento cognitivo**.
+                    </li>
+                    <li>
+                        <strong>CUSTO-BENEFÍCIO</strong>
+                        A molécula mais moderna com o **preço mais acessível**.
+                    </li>
+                    <li>
+                        <strong>ALEKTOS DERM 450ML (Lançamento)</strong>
+                        Nova apresentação econômica para pacientes com **dermatite mais crônica e uso diário**. Promove **alívio da coceira** e **proteção da pele** com 8 ativos especiais.
+                    </li>
+                    <li>
+                        <strong>POSICIONAMENTO FORTE</strong>
+                        Reforçar a mensagem: "**Bilastina é ALEKTOS**".
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="amome">
+            <h2><span>🎯</span> Amome (Furoato de Mometasona)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Corticosteroide nasal (Furoato de Mometasona). A **Mometasona que combina eficácia e segurança**.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Spray Nasal 50mcg:** Frasco com 120 doses.</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>👃</span> **Spray Nasal (120 doses):** ~ R$ 70,99</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <ul>
+                    <li>Budesonida (Principal concorrente).</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Estratégia de Venda</h3>
+                <p>Estratégia principal: **Acelerar Amome** e **mirar no médico certo** (Misto/Não atende SUS).</p>
+                <ul class="key-points">
+                    <li>
+                        <strong>VANTAGEM PEDIÁTRICA</strong>
+                        Bula permite indicação a partir de **2 anos** (Budesonida a partir de 6 anos).
+                    </li>
+                    <li>
+                        <strong>PERFIL DE SEGURANÇA SUPERIOR</strong>
+                        **Biodisponibilidade significativamente menor (<0,1%)** em comparação à Budesonida (32%).
+                    </li>
+                    <li>
+                        <strong>DEVICE DIFERENCIADO</strong>
+                        Focar no device (aplicador) que é super diferenciado frente aos concorrentes.
+                    </li>
+                    <li>
+                        <strong>MELHOR PRODUTO (VANTAGEM COMERCIAL)</strong>
+                        Melhor molécula e melhor device, com desconto agressivo para conquistar o mercado ("Missão Amome").
+                    </li>
+                    <li>
+                        <strong>FOCO SAZONAL (INVERNO)</strong>
+                        Aproveitar a "Missão Amome" e a chegada do inverno para alavancar os resultados.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="rinosoro">
+            <h2><span>🌊</span> Rinosoro (Linha Completa)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Linha completa de soluções salinas (Cloreto de Sódio) que atende a todos os perfis de pacientes e médicos, da prevenção ao tratamento.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação (Segmentada)</h3>
+                <p>Portfólio dividido por necessidade (Alto Volume, Jatos, Sprays, Gotas).</p>
+                <p style="margin-top: 10px;">Foco na estratégia de **Alto Volume (Adulto e Infantil)** para acelerar a demanda no PDV.</p>
+            </div>
+
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💧</span> **Jet XT Spray (100mL):** ~ R$ 57,99</li>
+                    <li><span>💧</span> **Jet 0,9% Spray (100mL):** ~ R$ 40,11</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Estratégia de Segmentação</h3>
+                <p>Estratégia principal: Aumentar a demanda no mercado de **Alto Volume (RAV)**, especialmente no **inverno**.</p>
+                <ul class="key-points">
+                    <li>
+                        <strong>PADRÃO OURO DE TRATAMENTO (ALTO VOLUME)</strong>
+                        **Lavagem nasal em Alto Volume é padrão ouro** para Rinites, Sinusites e Pós-Op. Reduz a carga viral e previne infecções respiratórias.
+                    </li>
+                    <li>
+                        <strong>SEGURANÇA E EFICÁCIA (AV)</strong>
+                        Rinosoro Alto Volume garante **eficácia e segurança**, **não causando otite** se feita de forma correta.
+                    </li>
+                    <li>
+                        <strong>SINERGIA (COMBINAÇÃO PERFEITA)</strong>
+                        Promover a associação com **Descon** (ação sistêmica) para a **combinação perfeita de descongestionantes**.
+                    </li>
+                    <li>
+                        <strong>ABORDAGEM TÉCNICA (3 PASSOS)</strong>
+                        Intensificar a comunicação dos **3 passos para lavagem nasal ideal**: Solução ideal, Dispositivo Adequado, Técnica Correta.
+                    </li>
+                    <li>
+                        <strong>NOVOS ALVOS (PA)</strong>
+                        Intensificar a comunicação para os **médicos de PA** (Pronto Atendimento) com material digital.
+                    </li>
+                    <li>
+                        <strong>SLOGAN DE MARCA</strong>
+                        Não é qualquer soro. **É Rinosoro.**
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="predsim">
+            <h2><span>🤒</span> PredSim (Prednisolona)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Corticosteroide oral (Prednisolona) para o tratamento de processos inflamatórios e alérgicos.</p>
+            </div>
+
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Comprimidos 20mg:** Caixa com 10 comprimidos.</li>
+                    <li>Apresentações em **Gotas** e **Xarope** (portfólio ideal para o tratamento do pequeno paciente).</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **Comprimidos 20mg (10 cpr):** ~ R$ 40,42</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação e Estratégia</h3>
+                <p>Indicado para o controle da inflamação em patologias respiratórias (Otite, IVAs, Sinusite).</p>
+                <p style="margin-top: 10px;">**Estratégia:** Continuar acelerando o **gigante Predsim**, reforçando que a Prednisolona tem que ser **Predsim**!</p>
+                <p style="margin-top: 10px;">**Contexto:** Aproveitar o **inverno** (PAs lotados de doenças respiratórias) e a emergência de novas variantes de **COVID-19** para fomentar a marca.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>EXCLUSIVIDADE DE APRESENTAÇÃO</strong>
+                        É o **único corticoide à base de Prednisolona** no mercado que possui **comprimidos revestidos em todas as apresentações**.
+                    </li>
+                    <li>
+                        <strong>FOCO PEDIÁTRICO (FÓRMULA LIMPA)</strong>
+                        Predsim é **livre de parabenos e açúcar** (Gotas e Xarope).
+                    </li>
+                    <li>
+                        <strong>LIDERANÇA DE MERCADO</strong>
+                        Atingindo um share de quase **60%**.
+                    </li>
+                    <li>
+                        <strong>POTÊNCIA ESCALÁVEL</strong>
+                        As doses podem variar de acordo com o tipo e o nível de inflamação.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="diprospan">
+            <h2><span>💉</span> Diprospan (Betametasona)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição e Formulação</h3>
+                <p>Corticosteroide injetável **líder em prescrição** no tratamento das dores agudas e crônicas.</p>
+                <p style="margin-top: 10px;">Fórmula com associação de **Dipropionato de Betametasona** (ação lenta e duradoura) e **Fosfato Dissódico de Betametasona** (ação rápida).</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**HYPAK (SKU Exclusiva):** Seringa preenchida e esterilizada.</li>
+                    <li>**Caixa com 1 ampola:** Contém 1 ampola (1mL) + 1 seringa com trava de segurança e agulha de fino calibre.</li>
+                    <li>**Caixa com 6 ampolas:** (Lançamento)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <ul>
+                    <li>Tratamento de dores agudas e crônicas.</li>
+                    <li>Usos: intramuscular, intra-articular, periarticular, intrabúrsica, intradérmica, intralesional e em tecidos moles.</li>
+                    <li>Posicionado na Escada da Dor da OMS como **Droga Adjuvante** para **Resgates ou Agudização**.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <ul>
+                    <li>Betatrinta (Eurofarma)</li>
+                    <li>Duoflam (EMS)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Vantagens Competitivas</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>EXCLUSIVO: POLISSORBATO 80 (DISSOLUÇÃO COMPLETA)</strong>
+                        Diprospan é o **único** com Polissorbato 80 que garante a **dissolução completa** da betametasona.
+                    </li>
+                    <li>
+                        <strong>AÇÃO DUPLA E POTENTE (RÁPIDA E DURADOURA)</strong>
+                        Associação de ésteres para alívio imediato e efeito prolongado.
+                    </li>
+                    <li>
+                        <strong>TECNOLOGIA DE APLICAÇÃO (CONFORTO E SEGURANÇA)</strong>
+                        Fórmula com Micro Cristais (não entope a agulha/não rasga a musculatura) e Agulha de Menor Calibre.
+                    </li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="product-card" id="melatonum">
+            <h2><span>💤</span> Melatonum (Melatonina)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Suplemento da família Melatonum para auxílio na qualidade do sono. Possui duas apresentações com perfis diferentes.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Melatonum Max (Gotas):** Doses maiores ou preferência por líquido.</li>
+                    <li>**Melatonum Complete (Cápsulas/Comprimidos):** Doses menores com outros ativos.</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💧</span> **Max (Gotas):** ~ R$ 45,99</li>
+                    <li><span>💊</span> **Complete (30 cpr):** ~ R$ 59,99</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação e Estratégia</h3>
+                <p>**Alvo de Conquista:** Novos prescritores, principalmente no **Clínico Geral (CLG)**.</p>
+                <p style="margin-top: 10px;">**Estratégia:** Entender qual apresentação melhor atende o perfil do médico. Focar no CLG, pois é a especialidade onde mais se perde prescrição e que tem menos capilaridade de outras equipes.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Diferenciais</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>MELATONUM MAX (DOSES MAIORES)</strong>
+                        Recomendado para pacientes que precisam **doses maiores** de melatonina. **1 gota = $0,21 \text{mg}$** de Melatonina.
+                    </li>
+                    <li>
+                        <strong>MELATONUM COMPLETE (FÓRMULA COMPLETA)</strong>
+                        Recomendado para pacientes que precisam doses menores e que possuem **humor irregular**.
+                        <ul class="nested-list">
+                            <li>**Triptofano:** Auxilia na redução do estresse e potencializa a disponibilidade de melatonina.</li>
+                            <li>**Magnésio:** Contribui no relaxamento muscular e na indução do sono.</li>
+                            <li>**B6:** Produção de neurotransmissores como a serotonina.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>FOCO CLÍNICO GERAL</strong>
+                        Foco na conquista de novos prescritores no CLG, com grande volume de **AGs** para impulsionar o crescimento.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="ondif">
+            <h2><span>🧡</span> Ondif (Ondansetrona - Filme)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição e Mecanismo de Ação</h3>
+                <p>Antiemético (Ondansetrona) em formato de **filme orodispersível exclusivo**.</p>
+                <p style="margin-top: 10px;">É um antagonista seletivo do receptor de serotonina (5-HT3). Bloqueia os receptores 5-HT3 no **Centro do Vômito** (zona de gatilho quimiorreceptora) e no **Trato Gastrointestinal** (terminais do nervo vago).</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Caixas com 10 filmes** contendo **4mg** ou **8mg** de ondansetrona.</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>🎞️</span> **Filme 8mg (10 unidades):** ~ R$ 45,90</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação e Estratégia</h3>
+                <p>Tratamento de náuseas e vômitos de origem central.</p>
+                <ul class="nested-list">
+                    <li>Pós-Quimioterapia ou Radioterapia.</li>
+                    <li>Pós-Operatório (NVPO).</li>
+                    <li>**Gastroenterite Aguda (GECA)**.</li>
+                    <li>**Gravidez:** Opção para casos moderados a graves (Estudo 2021 com 450 mil mulheres não encontrou associação direta com má formação fetal).</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>📋</span> Posologia</h3>
+                <ul>
+                    <li>**4mg (2 a 11 anos):** 1 filme a cada 8h.</li>
+                    <li>**8mg (Acima de 12 anos):** 1 filme a cada 8h.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>⚔️</span> Concorrentes</h3>
+                <ul>
+                    <li>**Vonau / Vonau Flash (Ondansetrona)**</li>
+                    <li>Dramin (Dimenidrinato) - *Ver diferenciais*</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Diferenciais vs. Concorrentes</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>FORMA FARMACÊUTICA EXCLUSIVA (Filme)</strong>
+                        **Desintegra em 20 segundos** (vs. 2-3 minutos do Vonau Flash). **Sabor leve de menta**, **sem residual** e **não precisa de água**, garantindo maior adesão do paciente nauseado.
+                    </li>
+                    <li>
+                        <strong>NÃO ATUA NO SISTEMA VESTIBULAR</strong>
+                        Não substitui o Dramin. É **ineficaz para Cinetose** ou vertigem. O médico precisa de um "arsenal completo": Ondif (Centro do Vômito) e Dramin (Sistema Vestibular).
+                    </li>
+                    <li>
+                        <strong>VS. DRAMIN (Pós-Operatório ORT)</strong>
+                        Para médicos que prescrevem Ondansetrona, focar na adesão de Ondif. Para os que prescrevem Dramin (líder na ortopedia), blindar a prescrição: Dramin tem **início de ação mais rápido** (15-30min), **preço mais acessível** e a **sonolência é vantajosa** para a recuperação pós-operatória.
+                    </li>
+                    <li>
+                        <strong>VS. DRAMIN (Gestação - GOB)</strong>
+                        Sondar: Se prescreve Dramin, reforçar (opção segura para casos leves/moderados). Se prescreve Ondansetrona, apresentar Ondif e os benefícios da FF (forma farmacêutica).
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="product-card" id="dramin">
+            <h2><span>🚀</span> Dramin (Família)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição e Mecanismo de Ação</h3>
+                <p>Antiemético anti-histamínico (Dimenidrinato). Marca referência (+70 anos). Inibe a acetilcolina e bloqueia receptores H1 no SNC.</p>
+                <p style="margin-top: 10px;"><strong>Ação Dupla (Dramin):</strong></p>
+                <ul class="nested-list">
+                    <li>**Ação no Sistema Vestibular:** Trata cinetose e estados vertiginosos.</li>
+                    <li>**Ação no Centro do Vômito:** Trata náusea e vômitos (pós-cirurgia, gravidez).</li>
+                </ul>
+                <p style="margin-top: 10px;"><strong>Ação Tripla (Dramin B6):</strong></p>
+                <ul class="nested-list">
+                    <li>Adiciona **Vitamina B6** (Piridoxina), que atua no fígado impedindo a formação de substâncias tóxicas, reforçando a ação antiemética.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**DRAMIN® Capsgel 25 mg:** Caixas c/ 10 cápsulas (Pediátrico 6-12 anos).</li>
+                    <li>**DRAMIN® Capsgel 50 mg:** Blíster c/ 4, Caixas c/ 10 (Adulto e Pediátrico > 6 anos).</li>
+                    <li>**DRAMIN® B6 Comprimidos:** 50mg + 10mg Vit. B6. Embalagens c/ 30 (SULCADOS).</li>
+                    <li>**DRAMIN® B6 Gotas (Sol. Oral):** 25mg + 5mg Vit. B6 por mL. Frascos c/ 30 mL.</li>
+                    <li>**DRAMIN® B6 DL (Injetável EV):** 30mg + 50mg Vit. B6 + Glicose + Frutose.</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação</h3>
+                <p>Prevenção e tratamento da náusea e vômitos de variadas origens:</p>
+                <ul class="nested-list">
+                    <li>**Náusea e vômitos da Gravidez** (Seguro - Categoria B).</li>
+                    <li>**Cinetose** (náusea, vômitos e tonturas do movimento).</li>
+                    <li>**Distúrbios Vestibulares** (vertigem, labirintites).</li>
+                    <li>Náusea e vômitos **Pós-Radioterapia** e **Pós-Operatório**.</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📋</span> Posologia (Principais)</h3>
+                <ul>
+                    <li>**Cinetose (Prevenção):** Administrar com 30 minutos de antecedência.</li>
+                    <li>**Capsgel 50mg (>12 anos):** 1 a 2 cápsulas a cada 4 a 6 horas (máx 400mg/dia).</li>
+                    <li>**B6 Comprimidos (>12 anos):** 1 a 2 comprimidos a cada 4 horas (máx 400mg/dia).</li>
+                    <li>**B6 Gotas (2-6 anos):** 1 gota/kg a cada 6 a 8 horas (máx 60 gotas/dia).</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Diferenciais vs. Concorrentes</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>AÇÃO RÁPIDA (vs. Todos)</strong>
+                        Início de ação em **15-30 minutos** (Capsgel: dissolução em até 10 min).
+                        <div class="argument">
+                            **vs. Meclizina (Meclin):** Ação em 60 minutos.<br>
+                            **vs. Ondansetrona (Vonau):** Ação em 90 minutos.
+                        </div>
+                    </li>
+                    <li>
+                        <strong>AÇÃO COMPLETA NO LABIRINTO (vs. Pró-cinéticos e Ondansetrona)</strong>
+                        Dramin é eficaz na **Cinetose** e **Distúrbios Vestibulares** (vertigem/labirintite) por agir no sistema vestibular.
+                        <div class="argument">
+                            **vs. Metoclopramida (Plasil) e Bromoprida (Digesan):** NÃO têm efeito em náusea de origem vestibular ou cinetose.<br>
+                            **vs. Ondansetrona (Vonau):** Ineficaz para cinetose.
+                        </div>
+                    </li>
+                    <li>
+                        <strong>SEGURANÇA EM GESTANTES (Categoria B)</strong>
+                        Uso seguro e tradicional na gravidez. **Dramin B6** é destacado pelo guide da Febrasgo como opção segura (Vitamina B6) para náuseas leves a moderadas.
+                        <div class="argument">
+                            **vs. Ondansetrona (Vonau):** Não recomendado (sem estudos de segurança).<br>
+                            **vs. Escopolamina/Prometazina:** Categoria C (contraindicados).
+                        </div>
+                    </li>
+                    <li>
+                        <strong>SEGURANÇA PEDIÁTRICA</strong>
+                        Pode ser usado por crianças (>2 anos em gotas; >6 anos em capsgel).
+                        <div class="argument">
+                            **vs. Meclizina (Meclin):** Contraindicada para menores de 12 anos.<br>
+                            **vs. Metoclopramida (Plasil):** Indicação pediátrica suspensa (EUA/Europa) pelo risco de efeitos extrapiramidais (tremores, tiques).
+                        </div>
+                    </li>
+                    <li>
+                        <strong>PERFIL DE SEGURANÇA SUPERIOR</strong>
+                        Bem tolerado (principal efeito: sonolência).
+                        <div class="argument">
+                            **vs. Metoclopramida/Bromoprida:** Risco de efeitos extrapiramidais (tremores, discinesia tardia).<br>
+                            **vs. Ondansetrona (Vonau):** Risco de cefaleia, fadiga, constipação e alerta de risco cardiovascular pelo FDA.
+                        </div>
+                    </li>
+                    <li>
+                        <strong>CUSTO-BENEFÍCIO</strong>
+                        Dramin B6 pode ser até **10 vezes mais acessível** por dose do que o Vonau Flash 8mg.
+                    </li>
+                    <li>
+                        <strong>APRESENTAÇÃO INOVADORA (CAPSGEL)</strong>
+                        **Mais fácil de deglutir** (preferida por 89%), **sem sabor residual** (evita piora do enjoo) e **sem conservantes**.
+                    </li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="product-card" id="esol">
+            <h2><span>💚</span> Esol XR 20mg (Esomeprazol)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Esomeprazol em uma **forma farmacêutica exclusiva** (XR - Liberação Prolongada), com **cápsula menor**.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Cápsulas 20mg** (Lançamento da SKU para o time Sinergia).</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **Cápsulas 20mg (14 unidades):** ~ R$ 35,99</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação e Estratégia</h3>
+                <p>Tratamento de condições gastrointestinais (Ex: RGE, úlceras).</p>
+                <p style="margin-top: 10px;">**Foco Estratégico:** Destaque total no **lançamento do 20mg**, reforçando o **custo-benefício**.</p>
+            </div>
+
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>FORMA FARMACÊUTICA EXCLUSIVA</strong>
+                        Cápsula **menor**, garantindo mais **conforto** ao paciente e facilitando a **adesão** ao tratamento.
+                    </li>
+                    <li>
+                        <strong>MELHOR CUSTO-BENEFÍCIO</strong>
+                        Esol 20mg une qualidade, tecnologia e o **melhor preço da categoria**.
+                    </li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="product-card" id="pratium">
+            <h2><span>🦟</span> Pratium (Paracetamol)</h2>
+            
+            <div class="card-section">
+                <h3><span>📝</span> Descrição</h3>
+                <p>Antitérmico à base de Paracetamol (Nova Fórmula: Gotas $140 \text{mg}/\text{mL}$).</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>📦</span> Apresentação</h3>
+                <ul>
+                    <li>**Gotas $140 \text{mg}/\text{mL}$** (Nova Fórmula).</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>💲</span> Preços Sugeridos (Drogasil/Drogal)</h3>
+                <ul class="price-list">
+                    <li><span>💧</span> **Gotas $140 \text{mg}/\text{mL}$ (15mL):** ~ R$ 25,99</li>
+                </ul>
+                <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Indicação e Estratégia</h3>
+                <p>Indicado para dores e febres em crianças.</p>
+                <ul class="nested-list">
+                    <li>Pode ser usado **desde o primeiro dia de vida**.</li>
+                    <li>Vem para agregar, principalmente em casos de **dengue**.</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>🌟</span> Pontos-Chave e Exclusivos de Venda</h3>
+                <ul class="key-points">
+                    <li>
+                        <strong>USO NEONATAL</strong>
+                        Pode ser utilizado **desde o primeiro dia de vida**.
+                    </li>
+                    <li>
+                        <strong>FOCO EM DENGUE</strong>
+                        Posicionamento estratégico do Paracetamol.
+                    </li>
+                    <li>
+                        <strong>INÍCIO DE AÇÃO RÁPIDO</strong>
+                        Início a partir de **15 minutos**.
+                    </li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="product-card" id="price-summary" style="display: none;">
+            <h2><span>💰</span> Resumo de Preços Sugeridos</h2>
+            
+            <div class="card-section">
+                <h3><span>💪</span> Addera + Muscular</h3>
+                <ul class="price-list">
+                    <li><span>🛍️</span> **Pó (30 sachês):** ~ R$ 295,50 (Drogasil)</li>
+                    <li><span>💊</span> **Comprimidos (60 cpr):** ~ R$ 295,50 (Drogasil)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🦴</span> Addera Cal</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **1.000 UI (30 cpr):** ~ R$ 83,66 (Drogasil)</li>
+                    <li><span>💊</span> **2.000 UI (30 cpr):** ~ R$ 92,30 (Drogasil)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>☀️</span> Addera D3</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **7.000 UI (30 cáps):** ~ R$ 138,54 (Drogasil)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌬️</span> Descon</h3>
+                <ul class="price-list">
+                    <li><span>🍾</span> **Xarope (120ml):** ~ R$ 21,73 (Drogasil)</li>
+                    <li><span>💧</span> **Gotas (20ml):** ~ R$ 16,39 (Drogal)</li>
+                    <li><span>💊</span> **Comprimidos (12 cpr):** ~ R$ 27,33 (Drogasil)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>👶</span> Alivium Infantil</h3>
+                <ul class="price-list">
+                    <li><span>💧</span> **100mg/mL (Gotas 20mL):** ~ R$ 40,59 (Drogasil/Drogal)</li>
+                    <li><span>💧</span> **GC 200mg/mL (Gotas 20mL):** ~ R$ 62,39 (Drogasil)</li>
+                    <li><span>🍾</span> **30mg/mL (Suspensão 100mL):** ~ R$ 66,20 (Drogal)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💊</span> Alivium Adulto (Cáps. Líquidas)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **400mg (8 cáps):** ~ R$ 23,99 (Drogasil)</li>
+                    <li><span>💊</span> **400mg (10 cáps):** ~ R$ 31,19 (Drogasil)</li>
+                    <li><span>💊</span> **400mg (20 cáps):** ~ R$ 52,99 (Drogasil)</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>A3</span> Lisador (Tripla)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **16 Comprimidos:** ~ R$ 46,14 (Drogasil)</li>
+                    <li><span>💊</span> **24 Comprimidos:** ~ R$ 60,39 (Drogasil)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💧</span> Lisador Dip (1g)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **10 Comprimidos (1g):** ~ R$ 20,78 (Drogasil)</li>
+                    <li><span>💧</span> **Gotas (20mL - 500mg/mL):** ~ R$ 27,49 (Drogasil/Drogal)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌀</span> Lisador Cólica</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **20 Comprimidos:** ~ R$ 19,59 - R$ 25,83 (Drogal/Drogasil)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🏃</span> Lisador Muscular</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **16 Comprimidos:** ~ R$ 24,09 (Drogal)</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>⚡</span> Kelac (Cetorolaco)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **SL 10mg (20 cpr):** ~ R$ 75,99 (Drogasil)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🔥</span> MaxSulid (Nimesulida)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **400mg (10 cpr):** ~ R$ 42,99 (Drogasil)</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Ecoxe (Etoricoxibe)</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **90mg (14 cpr):** ~ R$ 105,99 (Drogasil)</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>🤧</span> Alektos</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **Comprimidos 20mg (20 cpr):** ~ R$ 72,99</li>
+                    <li><span>🍾</span> **Solução Oral Ped (120mL):** ~ R$ 80,99</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🎯</span> Amome</h3>
+                <ul class="price-list">
+                    <li><span>👃</span> **Spray Nasal (120 doses):** ~ R$ 70,99</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🌊</span> Rinosoro</h3>
+                <ul class="price-list">
+                    <li><span>💧</span> **Jet XT Spray (100mL):** ~ R$ 57,99</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🤒</span> PredSim</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **Comprimidos 20mg (10 cpr):** ~ R$ 40,42</li>
+                </ul>
+            </div>
+
+            <div class="card-section">
+                <h3><span>💤</span> Melatonum</h3>
+                <ul class="price-list">
+                    <li><span>💧</span> **Max (Gotas):** ~ R$ 45,99</li>
+                    <li><span>💊</span> **Complete (30 cpr):** ~ R$ 59,99</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🧡</span> Ondif</h3>
+                <ul class="price-list">
+                    <li><span>🎞️</span> **Filme 8mg (10 unidades):** ~ R$ 45,90</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🚀</span> Dramin</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **Comprimido (10 cpr):** ~ R$ 18,99</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>💚</span> Esol XR</h3>
+                <ul class="price-list">
+                    <li><span>💊</span> **Cápsulas 20mg (14 unidades):** ~ R$ 35,99</li>
+                </ul>
+            </div>
+            
+            <div class="card-section">
+                <h3><span>🦟</span> Pratium</h3>
+                <ul class="price-list">
+                    <li><span>💧</span> **Gotas 140mg/mL (15mL):** ~ R$ 25,99</li>
+                </ul>
+            </div>
+
+            
+            <div class="card-section">
+                 <p class="price-note">*Preços baseados em consulta online (Drogasil/Drogal) e podem variar.</p>
+            </div>
+        </section>
+        
+    </main>
+
+    <script>
+        /**
+         * (JAVASCRIPT ATUALIZADO)
+         * Função showProduct agora inclui animações de fade-out e fade-in
+         * e trata a nova aba "price-summary" e os novos cards de produto.
+         */
+        function showProduct(productId) {
+            const main = document.querySelector('main');
+            // Seletores atualizados
+            const allCards = document.querySelectorAll('.product-card'); // Inclui #price-summary
+            const allProductCards = document.querySelectorAll('.product-card:not(#price-summary)'); // Só produtos
+            const priceCard = document.getElementById('price-summary');
+            
+            // 1. Remove a classe 'active' de todos os links da nav
+            const navLinks = document.querySelectorAll('#product-nav a');
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            // 2. Adiciona 'active' ao link clicado
+            const activeLink = document.querySelector(`#product-nav a[data-id="${productId}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            // 3. Inicia o 'fade-out' dos cards que estão visíveis
+            allCards.forEach(card => {
+                if (card.style.display !== 'none' && !card.classList.contains('fading-out')) {
+                    card.classList.add('fading-out');
+                }
+            });
+
+            // 4. Aguarda a animação de fade-out (300ms) terminar
+            setTimeout(() => {
+                // 5. Esconde todos os cards e reseta as classes de animação
+                allCards.forEach(card => {
+                    card.style.display = 'none';
+                    card.classList.remove('fading-out');
+                    card.classList.remove('fading-in'); 
+                    card.style.animationDelay = '';
+                });
+
+                // 6. (LÓGICA ATUALIZADA) Mostra os cards corretos
+                
+                if (productId === 'price') {
+                    // --- MOSTRA O CARD DE PREÇO ---
+                    main.style.display = 'block';
+                    if (priceCard) {
+                        priceCard.style.display = 'flex';
+                        priceCard.classList.add('fading-in');
+                    }
+                    
+                } else if (productId === 'all') {
+                    // --- MOSTRA TODOS OS PRODUTOS ---
+                    main.style.display = 'grid';
+                    allProductCards.forEach((card, index) => { // Usa allProductCards
+                        card.style.display = 'flex';
+                        card.classList.add('fading-in');
+                        card.style.animationDelay = `${index * 0.05}s`;
+                    });
+                    
+                } else {
+                    // --- MOSTRA UM PRODUTO ESPECÍFICO ---
+                    main.style.display = 'block';
+                    const selectedCard = document.getElementById(productId);
+                    if (selectedCard) {
+                        selectedCard.style.display = 'flex';
+                        selectedCard.classList.add('fading-in');
+                    }
+                }
+            }, 300); // Deve corresponder à transição de opacidade no CSS
+        }
+    </script>
+
+</body>
+</html>
